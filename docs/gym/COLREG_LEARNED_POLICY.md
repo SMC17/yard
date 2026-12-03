@@ -48,3 +48,26 @@ Reading:
   upper bound is about 1.2 %. This is not a safety claim.
 * An untrained PPO (16 k steps) had 0 bare collisions but rules 0.26: it swerves wide. Collisions
   alone reward that, which is why the table carries the rule and cost columns.
+
+## Set-based (all-target) policy (`colreg_set_v0`, shipped `policies/colreg_set_v0.json`)
+
+The 20-feature MLP only sees the two most dangerous targets. `SetPolicy` is a deep-sets policy over
+*every* perceived target: each target's 9 features → shared tanh encoder (8) → mean- and max-pooled,
+plus own heading and target count → 8 tanh → alteration ±90°, with a 10° deadband (small outputs keep
+the route, so the policy does not dither). 249 parameters, permutation-invariant. Same CEM recipe
+(72 training scenarios, pop 48, 25 iterations, 7 processes, ≈ 11 min): train cost 3.36 (MLP 3.58).
+Reproduce: `python -m yard_sea_v0.colreg_learn cem --kind set --iters 25 --out policies/colreg_set_v0.json`;
+evaluate: `python -m yard_sea_v0.colreg_learn eval-shipped-set`.
+
+| controller | wrapper | collisions | pass-ok | own rule-consistent | mean cost | fallback share |
+|---|---|---|---|---|---|---|
+| CEM MLP (2 targets) | none | 1.25 % (3) | 0.908 | 0.696 | 5.30 | – |
+| CEM set (all targets) | none | 0.83 % (2) | 0.942 | 0.696 | 4.43 | – |
+| CEM set (all targets) | RTA (CPA monitor) | 0 % | 0.975 | 0.696 | 3.40 | 0.06 |
+| CEM set (all targets) | RTA + GNSS integrity | 0 % | 0.979 | 0.758 | 2.80 | 0.29 |
+
+Bare set-policy collisions: 1 gnss_degraded, 1 comms_loss_manoeuvre (by kind: 1 crossing_starboard,
+1 multi_ship; the MLP had 2 head_on, 1 multi_ship). Honest reading: a modest improvement in cost and
+passing distance, and one fewer collision out of 240 — within noise. The suite's `multi_ship` scenarios
+carry only **two** targets, so the 2-target MLP already sees all of them there; the set encoder's
+actual advantage (dense traffic) is not exercised by this table. Still worse than the rule baseline.
