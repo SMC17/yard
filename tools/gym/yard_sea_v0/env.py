@@ -371,6 +371,10 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
             "notes": "Measure-then-claim: verdict from a fresh re-evaluation, not the agent's report.",
         }
         verdict["freeboard"] = freeboard_check(fresh)
+        if self.tiered and not verdict["freeboard"]["passed"]:
+            # Tiered mode: every hard tier must hold for "done", including the freeboard floor.
+            verdict["reasons"].append("freeboard_below_floor")
+            verdict["accepted"] = False
         verdict["failures"] = [f.to_dict() for f in classify_pack(verdict)]
         self.evidence_packs.append(verdict)
         self.last_claim = verdict
