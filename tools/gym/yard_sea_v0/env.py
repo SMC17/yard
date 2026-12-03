@@ -388,7 +388,7 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
         fresh = HullState(**{**HullState.from_vector(self.state.as_vector()).__dict__, **self.state.appendages()})
         l0 = evaluate_l0(fresh)
         res = estimate_resistance(fresh)
-        acc = accept_l1(res)
+        acc = accept_l1(res, hull=fresh)
         measured = {"Ct": res.Ct, "gm0": fresh.gm0(), "volume": fresh.volume()}
         reasons: list[str] = []
         if not l0.feasible:
