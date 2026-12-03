@@ -65,3 +65,15 @@ def test_envelope_gate_rejects_outside_and_keeps_inside():
 def test_task_hash_unchanged_without_gate():
     assert "envelope_gate" not in make_task(P)
     assert make_task(P, envelope_gate=True)["envelope_gate"] is True
+
+
+def test_claim_record_carries_advisory_applicability_without_changing_verdict():
+    """claim_done passes hull= to accept_l1 so the claim's acceptance record has the advisory
+    method-range / tank-envelope checks (as step packs do); advisory checks never change ``accepted``."""
+    env = DesignSearchEnv(parent=P, max_steps=2)
+    env.reset(seed=0)
+    c = env.claim_done(require_improvement=False)
+    names = {k["name"] for k in c["acceptance"]["checks"]}
+    assert {"in_declared_method_range", "in_tank_validated_envelope"} <= names
+    assert all(k.get("advisory") for k in c["acceptance"]["checks"] if k["name"].startswith(("in_declared", "in_tank")))
+    assert c["accepted"] and "acceptance_failed" not in ",".join(c["reasons"])
