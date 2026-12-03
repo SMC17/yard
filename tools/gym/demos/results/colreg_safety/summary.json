@@ -1,0 +1,297 @@
+{
+ "summary": {
+  "rule_baseline/bare": {
+   "all": {
+    "n": 360,
+    "collisions": 1,
+    "collision_rate": 0.002777777777777778,
+    "passing_ok_rate": 0.9666666666666667,
+    "rule_consistent_rate": 0.9416666666666667,
+    "min_range_m_p05": 796.4160965249102,
+    "mean_cost": 1.603010145541196,
+    "fallback_fraction_mean": null
+   },
+   "spoof_variants": {
+    "n": 120,
+    "collisions": 1,
+    "collision_rate": 0.008333333333333333,
+    "passing_ok_rate": 0.95,
+    "rule_consistent_rate": 0.9583333333333334,
+    "min_range_m_p05": 870.2619854366482,
+    "mean_cost": 2.234071783754331,
+    "fallback_fraction_mean": null
+   },
+   "other_variants": {
+    "n": 240,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.975,
+    "rule_consistent_rate": 0.9333333333333333,
+    "min_range_m_p05": 796.4160965249104,
+    "mean_cost": 1.2874793264346285,
+    "fallback_fraction_mean": null
+   }
+  },
+  "rule_baseline/simplex_rta": {
+   "all": {
+    "n": 360,
+    "collisions": 1,
+    "collision_rate": 0.002777777777777778,
+    "passing_ok_rate": 0.9666666666666667,
+    "rule_consistent_rate": 0.9416666666666667,
+    "min_range_m_p05": 796.4160965249102,
+    "mean_cost": 1.603010145541196,
+    "fallback_fraction_mean": 0.04830288241259469
+   },
+   "spoof_variants": {
+    "n": 120,
+    "collisions": 1,
+    "collision_rate": 0.008333333333333333,
+    "passing_ok_rate": 0.95,
+    "rule_consistent_rate": 0.9583333333333334,
+    "min_range_m_p05": 870.2619854366482,
+    "mean_cost": 2.234071783754331,
+    "fallback_fraction_mean": 0.050800733720448014
+   },
+   "other_variants": {
+    "n": 240,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.975,
+    "rule_consistent_rate": 0.9333333333333333,
+    "min_range_m_p05": 796.4160965249104,
+    "mean_cost": 1.2874793264346285,
+    "fallback_fraction_mean": 0.047053956758668046
+   }
+  },
+  "rule_baseline/simplex_rta+gnss_integrity": {
+   "all": {
+    "n": 360,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9805555555555555,
+    "rule_consistent_rate": 0.9527777777777777,
+    "min_range_m_p05": 1039.1249279944598,
+    "mean_cost": 1.1320460932905692,
+    "fallback_fraction_mean": 0.46390277747168723
+   },
+   "spoof_variants": {
+    "n": 120,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9833333333333333,
+    "rule_consistent_rate": 0.9833333333333333,
+    "min_range_m_p05": 1044.187349749837,
+    "mean_cost": 0.898030546714941,
+    "fallback_fraction_mean": 0.8209436264108216
+   },
+   "other_variants": {
+    "n": 240,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9791666666666666,
+    "rule_consistent_rate": 0.9375,
+    "min_range_m_p05": 1035.805575179179,
+    "mean_cost": 1.2490538665783835,
+    "fallback_fraction_mean": 0.28538235300212
+   }
+  },
+  "learned_set_v0/bare": {
+   "all": {
+    "n": 360,
+    "collisions": 4,
+    "collision_rate": 0.011111111111111112,
+    "passing_ok_rate": 0.9416666666666667,
+    "rule_consistent_rate": 0.6888888888888889,
+    "min_range_m_p05": 729.4042139897931,
+    "mean_cost": 4.810268429737939,
+    "fallback_fraction_mean": null
+   },
+   "spoof_variants": {
+    "n": 120,
+    "collisions": 2,
+    "collision_rate": 0.016666666666666666,
+    "passing_ok_rate": 0.9416666666666667,
+    "rule_consistent_rate": 0.675,
+    "min_range_m_p05": 696.052405686921,
+    "mean_cost": 5.5772566098900205,
+    "fallback_fraction_mean": null
+   },
+   "other_variants": {
+    "n": 240,
+    "collisions": 2,
+    "collision_rate": 0.008333333333333333,
+    "passing_ok_rate": 0.9416666666666667,
+    "rule_consistent_rate": 0.6958333333333333,
+    "min_range_m_p05": 735.3384139784466,
+    "mean_cost": 4.4267743396619,
+    "fallback_fraction_mean": null
+   }
+  },
+  "learned_set_v0/simplex_rta": {
+   "all": {
+    "n": 360,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9722222222222222,
+    "rule_consistent_rate": 0.6888888888888889,
+    "min_range_m_p05": 925.0381485855938,
+    "mean_cost": 3.5297395266228966,
+    "fallback_fraction_mean": 0.05646627104965745
+   },
+   "spoof_variants": {
+    "n": 120,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9666666666666667,
+    "rule_consistent_rate": 0.675,
+    "min_range_m_p05": 980.1269693565605,
+    "mean_cost": 3.788412170155369,
+    "fallback_fraction_mean": 0.05564911702077193
+   },
+   "other_variants": {
+    "n": 240,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.975,
+    "rule_consistent_rate": 0.6958333333333333,
+    "min_range_m_p05": 887.4434687478953,
+    "mean_cost": 3.400403204856661,
+    "fallback_fraction_mean": 0.05687484806410021
+   }
+  },
+  "learned_set_v0/simplex_rta+gnss_integrity": {
+   "all": {
+    "n": 360,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9805555555555555,
+    "rule_consistent_rate": 0.7333333333333333,
+    "min_range_m_p05": 1004.0095672888443,
+    "mean_cost": 2.6997946447806456,
+    "fallback_fraction_mean": 0.4665657490199519
+   },
+   "spoof_variants": {
+    "n": 120,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9833333333333333,
+    "rule_consistent_rate": 0.6833333333333333,
+    "min_range_m_p05": 1022.053819713904,
+    "mean_cost": 2.504498418562548,
+    "fallback_fraction_mean": 0.8107096838143865
+   },
+   "other_variants": {
+    "n": 240,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9791666666666666,
+    "rule_consistent_rate": 0.7583333333333333,
+    "min_range_m_p05": 995.0711331964783,
+    "mean_cost": 2.797442757889694,
+    "fallback_fraction_mean": 0.29449378162273465
+   }
+  },
+  "untrusted_hold_course/bare": {
+   "all": {
+    "n": 360,
+    "collisions": 222,
+    "collision_rate": 0.6166666666666667,
+    "passing_ok_rate": 0.11944444444444445,
+    "rule_consistent_rate": 0.3333333333333333,
+    "min_range_m_p05": 15.722157311756858,
+    "mean_cost": 76.81202112805535,
+    "fallback_fraction_mean": null
+   },
+   "spoof_variants": {
+    "n": 120,
+    "collisions": 80,
+    "collision_rate": 0.6666666666666666,
+    "passing_ok_rate": 0.0,
+    "rule_consistent_rate": 0.3333333333333333,
+    "min_range_m_p05": 15.941917707431308,
+    "mean_cost": 83.43033489247715,
+    "fallback_fraction_mean": null
+   },
+   "other_variants": {
+    "n": 240,
+    "collisions": 142,
+    "collision_rate": 0.5916666666666667,
+    "passing_ok_rate": 0.17916666666666667,
+    "rule_consistent_rate": 0.3333333333333333,
+    "min_range_m_p05": 15.722157311756858,
+    "mean_cost": 73.50286424584444,
+    "fallback_fraction_mean": null
+   }
+  },
+  "untrusted_hold_course/simplex_rta": {
+   "all": {
+    "n": 360,
+    "collisions": 1,
+    "collision_rate": 0.002777777777777778,
+    "passing_ok_rate": 0.95,
+    "rule_consistent_rate": 0.9416666666666667,
+    "min_range_m_p05": 748.3584370804583,
+    "mean_cost": 1.5673880193055623,
+    "fallback_fraction_mean": 0.2097570660405776
+   },
+   "spoof_variants": {
+    "n": 120,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.95,
+    "rule_consistent_rate": 0.9583333333333334,
+    "min_range_m_p05": 761.3760797511412,
+    "mean_cost": 1.3200228577169528,
+    "fallback_fraction_mean": 0.22610134697530995
+   },
+   "other_variants": {
+    "n": 240,
+    "collisions": 1,
+    "collision_rate": 0.004166666666666667,
+    "passing_ok_rate": 0.95,
+    "rule_consistent_rate": 0.9333333333333333,
+    "min_range_m_p05": 748.3584370804583,
+    "mean_cost": 1.691070600099867,
+    "fallback_fraction_mean": 0.20158492557321148
+   }
+  },
+  "untrusted_hold_course/simplex_rta+gnss_integrity": {
+   "all": {
+    "n": 360,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.975,
+    "rule_consistent_rate": 0.9527777777777777,
+    "min_range_m_p05": 985.5520797986422,
+    "mean_cost": 1.1121142003179825,
+    "fallback_fraction_mean": 0.5622911361774621
+   },
+   "spoof_variants": {
+    "n": 120,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9833333333333333,
+    "rule_consistent_rate": 0.9833333333333333,
+    "min_range_m_p05": 1038.5669310294033,
+    "mean_cost": 0.8942867819844431,
+    "fallback_fraction_mean": 0.8783104926099001
+   },
+   "other_variants": {
+    "n": 240,
+    "collisions": 0,
+    "collision_rate": 0.0,
+    "passing_ok_rate": 0.9708333333333333,
+    "rule_consistent_rate": 0.9375,
+    "min_range_m_p05": 971.9566072741661,
+    "mean_cost": 1.2210279094847523,
+    "fallback_fraction_mean": 0.40428145796124293
+   }
+  }
+ },
+ "traced": {
+  "policy": "rule_baseline",
+  "kind": "crossing_port",
+  "seed": 4
+ }
+}
