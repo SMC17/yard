@@ -15,6 +15,11 @@ TB_MIN, TB_MAX = 0.15, 0.55  # T/B
 LB_MIN, LB_MAX = 3.0, 12.0  # L/B
 GM_MIN = 0.15  # m, mirrors IS Code GM0 floor for reward shaping
 LCB_FRAC_MIN, LCB_FRAC_MAX = -0.05, 0.05  # fraction of L from midship aft(-)/fwd(+)
+# Freeboard floor (convention, NOT a Load Line assessment): freeboard = depth_approx - T must be
+# at least max(FREEBOARD_MIN_M, FREEBOARD_MIN_FRAC_L * L). Checked as a "capacity" tier by the
+# typed-failure / tiered-reward path; not part of the legacy L0 monitor.
+FREEBOARD_MIN_M = 0.3
+FREEBOARD_MIN_FRAC_L = 0.01
 
 
 @dataclass
@@ -54,6 +59,9 @@ class HullState:
 
     def depth_approx(self) -> float:
         return max(self.T * 1.25, self.T + 0.5)
+
+    def freeboard_m(self) -> float:
+        return self.depth_approx() - self.T
 
     def kg(self) -> float:
         return self.kg_frac * self.depth_approx()
@@ -157,3 +165,11 @@ def evaluate_l0(h: HullState) -> L0Report:
         "displacement_t": h.displacement_t(),
     }
     return L0Report(feasible=len(vios) == 0, violations=vios, metrics=metrics)
+
+
+def freeboard_check(h: HullState) -> dict[str, Any]:
+    """Freeboard floor (labelled convention on the box-like depth model, not ICLL)."""
+    req = max(FREEBOARD_MIN_M, FREEBOARD_MIN_FRAC_L * h.L)
+    f = h.freeboard_m()
+    return {"freeboard_m": f, "required_m": req, "passed": f >= req,
+            "basis": f"convention: max({FREEBOARD_MIN_M} m, {FREEBOARD_MIN_FRAC_L} L); depth = max(1.25 T, T + 0.5 m)"}

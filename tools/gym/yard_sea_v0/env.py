@@ -8,7 +8,8 @@ import numpy as np
 
 from .acceptance import accept_l1
 from .evidence import build_evidence, write_evidence
-from .hull import HullState, evaluate_l0
+from .failures_yard import classify_pack
+from .hull import HullState, evaluate_l0, freeboard_check
 from .monitors import apply_action, monitor_action
 from .multi_froude import multi_froude_score
 
@@ -165,12 +166,13 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
                 optimizer=self.optimizer.to_dict(),
                 seeds=dict(self.seeds),
             )
+            pack["failures"] = [f.to_dict() for f in classify_pack(pack)]
             self.evidence_packs.append(pack)
             if self.evidence_dir:
                 from pathlib import Path
 
                 write_evidence(pack, Path(self.evidence_dir))
-            info = {"monitor": decision.to_dict(), "rejected": True}
+            info = {"monitor": decision.to_dict(), "rejected": True, "failures": pack["failures"]}
             return self._obs(), reward, terminated, truncated, info
 
         self.state = decision.projected
@@ -212,6 +214,8 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
         )
         if mf is not None:
             pack["sea_state" if self.reward_mode == "sea_state" else "multi_froude"] = mf
+        pack["freeboard"] = freeboard_check(self.state)
+        pack["failures"] = [f.to_dict() for f in classify_pack(pack)]
         self.evidence_packs.append(pack)
         if self.evidence_dir:
             from pathlib import Path
@@ -226,6 +230,7 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
             "monitor": decision.to_dict(),
             "rejected": False,
             "acceptance": acc,
+            "failures": pack["failures"],
         }
         return self._obs(), reward, terminated, truncated, info
 
@@ -326,6 +331,8 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
             "seeds": dict(self.seeds),
             "notes": "Measure-then-claim: verdict from a fresh re-evaluation, not the agent's report.",
         }
+        verdict["freeboard"] = freeboard_check(fresh)
+        verdict["failures"] = [f.to_dict() for f in classify_pack(verdict)]
         self.evidence_packs.append(verdict)
         self.last_claim = verdict
         return verdict

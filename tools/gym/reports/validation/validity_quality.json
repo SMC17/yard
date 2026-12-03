@@ -1,0 +1,96 @@
+{
+  "label": "validity_quality_v0",
+  "steps": 30,
+  "parents": [
+    [
+      120.0,
+      20.0,
+      8.0,
+      0.75,
+      0.0,
+      0.55,
+      0.2
+    ],
+    [
+      90.0,
+      15.0,
+      6.0,
+      0.7,
+      0.0,
+      0.55,
+      0.22
+    ],
+    [
+      160.0,
+      26.0,
+      10.0,
+      0.8,
+      0.0,
+      0.55,
+      0.18
+    ]
+  ],
+  "quality": "relative calm-water Ct reduction vs parent (L1 HM1984), valid steps only",
+  "policies": {
+    "random": {
+      "schema": "shared.failures.v1",
+      "validity": {
+        "n": 270,
+        "n_valid": 261,
+        "rate": 0.9666666666666667,
+        "wilson95": [
+          0.9378738947345777,
+          0.9823661272343269
+        ],
+        "rows_with_failure_type": {
+          "constraint": 9
+        },
+        "first_failure_type": {
+          "constraint": 9
+        },
+        "no_number_rate": 0.0
+      },
+      "quality_valid_only": {
+        "n": 261,
+        "higher_is_better": true,
+        "mean": -0.02285173004559087,
+        "median": -0.020719950836522217,
+        "p10": -0.08566370782668396,
+        "p90": 0.03809713885678086,
+        "best": 0.05567637959686009
+      },
+      "notes": "Validity and quality are reported separately; invalid rows never enter quality."
+    },
+    "hillclimb": {
+      "schema": "shared.failures.v1",
+      "validity": {
+        "n": 270,
+        "n_valid": 268,
+        "rate": 0.9925925925925926,
+        "wilson95": [
+          0.973398159331202,
+          0.9979663083026418
+        ],
+        "rows_with_failure_type": {
+          "constraint": 1,
+          "capacity": 1
+        },
+        "first_failure_type": {
+          "constraint": 1,
+          "capacity": 1
+        },
+        "no_number_rate": 0.0
+      },
+      "quality_valid_only": {
+        "n": 268,
+        "higher_is_better": true,
+        "mean": 0.077810872935482,
+        "median": 0.08406521033805589,
+        "p10": 0.0012430445294154171,
+        "p90": 0.15947874502849432,
+        "best": 0.2221622870705288
+      },
+      "notes": "Validity and quality are reported separately; invalid rows never enter quality."
+    }
+  }
+}
