@@ -10,6 +10,7 @@ from .acceptance import accept_l1
 from .evidence import build_evidence, write_evidence
 from .failures_yard import classify_pack
 from .hull import HullState, evaluate_l0, freeboard_check
+from .tiered import tiered_reward
 from .monitors import apply_action, monitor_action
 from .multi_froude import multi_froude_score
 
@@ -42,6 +43,15 @@ def _shape_terms(h: HullState, parent_vol: float) -> float:
     return float(0.5 * vol_term + gm_term + 0.25 * stability_bonus(h))
 
 
+def _tier_progress(hd: dict[str, Any]) -> dict[str, float]:
+    """Progress inside a failing tier (fraction of the floor reached) for the tiered reward."""
+    from .hull import FREEBOARD_MIN_FRAC_L, FREEBOARD_MIN_M, GM_MIN
+
+    h = HullState(**{k: hd[k] for k in ("L", "B", "T", "Cb", "lcb_frac", "kg_frac", "Fn")})
+    req = max(FREEBOARD_MIN_M, FREEBOARD_MIN_FRAC_L * h.L)
+    return {"stability": max(h.gm0(), 0.0) / GM_MIN, "capacity": h.freeboard_m() / req}
+
+
 def _reward(h: HullState, parent_ct: float, parent_vol: float) -> float:
     r = estimate_resistance(h)
     # Improve Ct vs parent; preserve volume
@@ -68,7 +78,13 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
         wave_oracle: str = "auto",
         worst_case_weight: float = 1.0,
         sea_conditions: Any = None,
+        tiered: bool = False,
     ) -> None:
+        # tiered=True: feasibility-first reward (tiered.py) — valid number, L0 constraints,
+        # stability (GM0), capacity (freeboard convention), acceptance envelope, then quality
+        # (the reward_mode's own reward) squashed into (0, 1). Infeasible proposals earn
+        # -1 + k/K for the k leading tiers they clear instead of a flat -1.
+        self.tiered = tiered
         self.sea_conditions = sea_conditions
         if reward_mode not in REWARD_MODES:
             raise ValueError(f"reward_mode must be one of {REWARD_MODES}")
@@ -167,6 +183,9 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
                 seeds=dict(self.seeds),
             )
             pack["failures"] = [f.to_dict() for f in classify_pack(pack)]
+            if self.tiered:
+                pack["tiered"] = tiered_reward(pack["failures"], None, progress=_tier_progress(pack["hull"]))
+                reward = pack["reward"] = pack["tiered"]["reward"]
             self.evidence_packs.append(pack)
             if self.evidence_dir:
                 from pathlib import Path
@@ -216,6 +235,10 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
             pack["sea_state" if self.reward_mode == "sea_state" else "multi_froude"] = mf
         pack["freeboard"] = freeboard_check(self.state)
         pack["failures"] = [f.to_dict() for f in classify_pack(pack)]
+        if self.tiered:
+            pack["tiered"] = tiered_reward(pack["failures"], reward if not pack["failures"] else None,
+                                           progress=_tier_progress(pack["hull"]))
+            reward = pack["reward"] = pack["tiered"]["reward"]
         self.evidence_packs.append(pack)
         if self.evidence_dir:
             from pathlib import Path
@@ -242,6 +265,22 @@ class DesignSearchEnv(gym.Env if _HAS_GYM else object):  # type: ignore[misc]
 
     def candidate_reward(self, h: HullState) -> float:
         """Reward ``step`` would assign to an already-monitored hull (for look-ahead search)."""
+        if self.tiered:
+            return self._tiered_candidate(h)
+        return self._legacy_candidate(h)
+
+    def _tiered_candidate(self, h: HullState) -> float:
+        res = estimate_resistance(h)
+        acc = accept_l1(res, hull=h).to_dict()
+        pack = {"monitor": {"allow": True}, "resistance": res.to_dict(), "acceptance": acc,
+                "freeboard": freeboard_check(h)}
+        q = self._legacy_candidate(h)
+        if self.reward_mode in ("multi_froude", "sea_state") and q == -1.0:
+            pack["multi_froude"] = {"accepted": False}
+        fl = classify_pack(pack)
+        return tiered_reward(fl, q if not fl else None, progress=_tier_progress(h.to_dict()))["reward"]
+
+    def _legacy_candidate(self, h: HullState) -> float:
         acc = accept_l1(estimate_resistance(h))
         if self.reward_mode == "sea_state":
             ss = self._sea_score(h)

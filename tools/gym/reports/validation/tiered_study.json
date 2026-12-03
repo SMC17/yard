@@ -1,0 +1,1341 @@
+{
+  "label": "tiered_study_v0",
+  "steps": 30,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "parents": {
+    "feasible_default": [
+      120.0,
+      20.0,
+      8.0,
+      0.75,
+      0.0,
+      0.55,
+      0.2
+    ],
+    "low_freeboard_long": [
+      200.0,
+      30.0,
+      7.0,
+      0.75,
+      0.0,
+      0.55,
+      0.2
+    ],
+    "low_freeboard_slender": [
+      170.0,
+      20.0,
+      6.0,
+      0.65,
+      0.0,
+      0.55,
+      0.24
+    ],
+    "low_freeboard_full": [
+      230.0,
+      36.0,
+      8.5,
+      0.82,
+      0.0,
+      0.55,
+      0.16
+    ]
+  },
+  "summary": {
+    "legacy/infeasible_parents": {
+      "n": 30,
+      "all_tiers_pass": 22,
+      "median_ct_reduction_feasible_only": 0.04932656042338546
+    },
+    "legacy/feasible_parent": {
+      "n": 10,
+      "all_tiers_pass": 9,
+      "median_ct_reduction_feasible_only": 0.04674254200428255
+    },
+    "tiered/infeasible_parents": {
+      "n": 30,
+      "all_tiers_pass": 30,
+      "median_ct_reduction_feasible_only": 0.07183050267522381
+    },
+    "tiered/feasible_parent": {
+      "n": 10,
+      "all_tiers_pass": 10,
+      "median_ct_reduction_feasible_only": 0.06658114596165461
+    }
+  },
+  "rows": [
+    {
+      "parent": "feasible_default",
+      "seed": 0,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.16788665254165674,
+      "freeboard": {
+        "freeboard_m": 4.088667178612138,
+        "required_m": 2.795832699351797,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 0,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.16788665254165674,
+      "freeboard": {
+        "freeboard_m": 4.088667178612138,
+        "required_m": 2.795832699351797,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 1,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.04411999843351445,
+      "freeboard": {
+        "freeboard_m": 6.669468800522008,
+        "required_m": 3.2375807634150475,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 1,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.205145085893303,
+      "freeboard": {
+        "freeboard_m": 5.774190577206312,
+        "required_m": 3.397799746565704,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 2,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.12779101610618662,
+      "freeboard": {
+        "freeboard_m": 3.2940286760961826,
+        "required_m": 3.0058895941346244,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 2,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.12779101610618662,
+      "freeboard": {
+        "freeboard_m": 3.2940286760961826,
+        "required_m": 3.0058895941346244,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 3,
+      "reward": "legacy",
+      "tiers_passed": 3,
+      "all_tiers": false,
+      "ct_reduction": 0.047553550633530076,
+      "freeboard": {
+        "freeboard_m": 3.2943981295207596,
+        "required_m": 3.322277239586185,
+        "passed": false,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": [
+        {
+          "type": "capacity",
+          "code": "freeboard_below_floor",
+          "detail": "3.294<3.322",
+          "source": "freeboard"
+        }
+      ]
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 3,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.06634851039711824,
+      "freeboard": {
+        "freeboard_m": 3.754031626220476,
+        "required_m": 3.183274149215876,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 4,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.04674254200428255,
+      "freeboard": {
+        "freeboard_m": 5.381997327414446,
+        "required_m": 2.728999847793651,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 4,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.04674254200428255,
+      "freeboard": {
+        "freeboard_m": 5.381997327414446,
+        "required_m": 2.728999847793651,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 5,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.2292667400274051,
+      "freeboard": {
+        "freeboard_m": 5.240976422495599,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 5,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.2292667400274051,
+      "freeboard": {
+        "freeboard_m": 5.240976422495599,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 6,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.038759782011129736,
+      "freeboard": {
+        "freeboard_m": 3.812745723537512,
+        "required_m": 3.050676759394191,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 6,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.038759782011129736,
+      "freeboard": {
+        "freeboard_m": 3.812745723537512,
+        "required_m": 3.050676759394191,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 7,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.026214158166186146,
+      "freeboard": {
+        "freeboard_m": 4.99790171403469,
+        "required_m": 2.939993988078323,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 7,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.026214158166186146,
+      "freeboard": {
+        "freeboard_m": 4.99790171403469,
+        "required_m": 2.939993988078323,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 8,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.04321225663384708,
+      "freeboard": {
+        "freeboard_m": 4.548750892837525,
+        "required_m": 3.3109859226924816,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 8,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.04321225663384708,
+      "freeboard": {
+        "freeboard_m": 4.548750892837525,
+        "required_m": 3.3109859226924816,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 9,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.08641974991902666,
+      "freeboard": {
+        "freeboard_m": 5.127403927742062,
+        "required_m": 3.238052555170882,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "feasible_default",
+      "seed": 9,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.08641974991902666,
+      "freeboard": {
+        "freeboard_m": 5.127403927742062,
+        "required_m": 3.238052555170882,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 0,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.02523453412149603,
+      "freeboard": {
+        "freeboard_m": 4.983546743156644,
+        "required_m": 3.8409272576903657,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 0,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.09616489368591821,
+      "freeboard": {
+        "freeboard_m": 5.270413536985309,
+        "required_m": 3.731473939280399,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 1,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.06330218439288761,
+      "freeboard": {
+        "freeboard_m": 6.125955265587855,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 1,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.12733203222508185,
+      "freeboard": {
+        "freeboard_m": 5.576588882827753,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 2,
+      "reward": "legacy",
+      "tiers_passed": 3,
+      "all_tiers": false,
+      "ct_reduction": 0.1697891469285023,
+      "freeboard": {
+        "freeboard_m": 3.10931262952667,
+        "required_m": 4.0,
+        "passed": false,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": [
+        {
+          "type": "capacity",
+          "code": "freeboard_below_floor",
+          "detail": "3.109<4.000",
+          "source": "freeboard"
+        }
+      ]
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 2,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.10013375734430295,
+      "freeboard": {
+        "freeboard_m": 3.9476633231437965,
+        "required_m": 3.3875365661270367,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 3,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.10677141836690503,
+      "freeboard": {
+        "freeboard_m": 4.099624297082496,
+        "required_m": 3.998553849545843,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 3,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.11343052955258456,
+      "freeboard": {
+        "freeboard_m": 4.3761335027454535,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 4,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.12983727354118335,
+      "freeboard": {
+        "freeboard_m": 4.3513528436467475,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 4,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.12111588565550657,
+      "freeboard": {
+        "freeboard_m": 4.184857708086927,
+        "required_m": 3.5031468791639395,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 5,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.07250253039020095,
+      "freeboard": {
+        "freeboard_m": 4.375285427320648,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 5,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.1256941357434677,
+      "freeboard": {
+        "freeboard_m": 5.69058131704562,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 6,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.051629094866821455,
+      "freeboard": {
+        "freeboard_m": 4.313840500686489,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 6,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.0007224770639884257,
+      "freeboard": {
+        "freeboard_m": 5.230139040798278,
+        "required_m": 3.9757049304723795,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 7,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.05850610420285134,
+      "freeboard": {
+        "freeboard_m": 4.662438549044353,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 7,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.07739869325259927,
+      "freeboard": {
+        "freeboard_m": 4.895444010934128,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 8,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.0034895419971894804,
+      "freeboard": {
+        "freeboard_m": 5.074074117442606,
+        "required_m": 3.996084396337234,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 8,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.14602615956528575,
+      "freeboard": {
+        "freeboard_m": 4.889567431608988,
+        "required_m": 3.6549847972306853,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 9,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.08665015133599707,
+      "freeboard": {
+        "freeboard_m": 4.9285148112348836,
+        "required_m": 3.943146963521372,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_long",
+      "seed": 9,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.11505954793730365,
+      "freeboard": {
+        "freeboard_m": 3.9604636353928093,
+        "required_m": 3.519237635346337,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 0,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.17192816604946246,
+      "freeboard": {
+        "freeboard_m": 4.271092327263766,
+        "required_m": 3.4687079478926472,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 0,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.14026996434556369,
+      "freeboard": {
+        "freeboard_m": 4.115181274700376,
+        "required_m": 3.6100850470777575,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 1,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.10483769260950691,
+      "freeboard": {
+        "freeboard_m": 4.905549640383732,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 1,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.14254596687131751,
+      "freeboard": {
+        "freeboard_m": 4.4448955003611665,
+        "required_m": 3.872959710852375,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 2,
+      "reward": "legacy",
+      "tiers_passed": 3,
+      "all_tiers": false,
+      "ct_reduction": 0.12168300537179562,
+      "freeboard": {
+        "freeboard_m": 2.7883187339142737,
+        "required_m": 3.328230247250126,
+        "passed": false,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": [
+        {
+          "type": "capacity",
+          "code": "freeboard_below_floor",
+          "detail": "2.788<3.328",
+          "source": "freeboard"
+        }
+      ]
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 2,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.16055925639255916,
+      "freeboard": {
+        "freeboard_m": 2.6805751808160885,
+        "required_m": 2.646391888555497,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 3,
+      "reward": "legacy",
+      "tiers_passed": 3,
+      "all_tiers": false,
+      "ct_reduction": 0.01799845029638214,
+      "freeboard": {
+        "freeboard_m": 3.2136239052980056,
+        "required_m": 3.998553849545843,
+        "passed": false,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": [
+        {
+          "type": "capacity",
+          "code": "freeboard_below_floor",
+          "detail": "3.214<3.999",
+          "source": "freeboard"
+        }
+      ]
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 3,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.06626231209784834,
+      "freeboard": {
+        "freeboard_m": 3.6003543632345796,
+        "required_m": 3.045539299798748,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 4,
+      "reward": "legacy",
+      "tiers_passed": 3,
+      "all_tiers": false,
+      "ct_reduction": 0.24357036554304556,
+      "freeboard": {
+        "freeboard_m": 3.131469760777211,
+        "required_m": 4.0,
+        "passed": false,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": [
+        {
+          "type": "capacity",
+          "code": "freeboard_below_floor",
+          "detail": "3.131<4.000",
+          "source": "freeboard"
+        }
+      ]
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 4,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.16310862537523052,
+      "freeboard": {
+        "freeboard_m": 3.2173456903527295,
+        "required_m": 2.7482629414552275,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 5,
+      "reward": "legacy",
+      "tiers_passed": 3,
+      "all_tiers": false,
+      "ct_reduction": 0.19552632906729184,
+      "freeboard": {
+        "freeboard_m": 3.423159681123492,
+        "required_m": 4.0,
+        "passed": false,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": [
+        {
+          "type": "capacity",
+          "code": "freeboard_below_floor",
+          "detail": "3.423<4.000",
+          "source": "freeboard"
+        }
+      ]
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 5,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.12905183864108755,
+      "freeboard": {
+        "freeboard_m": 4.518603245647942,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 6,
+      "reward": "legacy",
+      "tiers_passed": 3,
+      "all_tiers": false,
+      "ct_reduction": 0.14195125324022495,
+      "freeboard": {
+        "freeboard_m": 3.4272848391533888,
+        "required_m": 4.0,
+        "passed": false,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": [
+        {
+          "type": "capacity",
+          "code": "freeboard_below_floor",
+          "detail": "3.427<4.000",
+          "source": "freeboard"
+        }
+      ]
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 6,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.004502202000806171,
+      "freeboard": {
+        "freeboard_m": 3.5119610860808823,
+        "required_m": 2.7169392005482793,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 7,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.12105423048203193,
+      "freeboard": {
+        "freeboard_m": 4.273381684900027,
+        "required_m": 3.5593232846373923,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 7,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.056694477942190444,
+      "freeboard": {
+        "freeboard_m": 3.7798359381256397,
+        "required_m": 2.8933988377381574,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 8,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.05476240551947919,
+      "freeboard": {
+        "freeboard_m": 4.575020260557633,
+        "required_m": 3.548567542251793,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 8,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.014953851354786482,
+      "freeboard": {
+        "freeboard_m": 4.5397314857626725,
+        "required_m": 3.273443590207109,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 9,
+      "reward": "legacy",
+      "tiers_passed": 3,
+      "all_tiers": false,
+      "ct_reduction": 0.06438124845378193,
+      "freeboard": {
+        "freeboard_m": 3.877666180838979,
+        "required_m": 3.9929045409776642,
+        "passed": false,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": [
+        {
+          "type": "capacity",
+          "code": "freeboard_below_floor",
+          "detail": "3.878<3.993",
+          "source": "freeboard"
+        }
+      ]
+    },
+    {
+      "parent": "low_freeboard_slender",
+      "seed": 9,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.04025954626847086,
+      "freeboard": {
+        "freeboard_m": 3.2755432355046548,
+        "required_m": 3.159790970473826,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 0,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.1377524373310158,
+      "freeboard": {
+        "freeboard_m": 5.507191887915226,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 0,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.18277246609098227,
+      "freeboard": {
+        "freeboard_m": 5.93577608922832,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 1,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.10590521030627494,
+      "freeboard": {
+        "freeboard_m": 7.387341607172846,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 1,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.10075605331769069,
+      "freeboard": {
+        "freeboard_m": 6.574959652762775,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 2,
+      "reward": "legacy",
+      "tiers_passed": 3,
+      "all_tiers": false,
+      "ct_reduction": 0.11453575261566559,
+      "freeboard": {
+        "freeboard_m": 3.7548259554521533,
+        "required_m": 4.0,
+        "passed": false,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": [
+        {
+          "type": "capacity",
+          "code": "freeboard_below_floor",
+          "detail": "3.755<4.000",
+          "source": "freeboard"
+        }
+      ]
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 2,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.17486621720059836,
+      "freeboard": {
+        "freeboard_m": 4.938020451057682,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 3,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.04776008264465004,
+      "freeboard": {
+        "freeboard_m": 4.575770226404231,
+        "required_m": 3.998553849545843,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 3,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.05809391599110085,
+      "freeboard": {
+        "freeboard_m": 5.346984152604723,
+        "required_m": 3.998553849545843,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 4,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.11866816397924201,
+      "freeboard": {
+        "freeboard_m": 6.23989239502977,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 4,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.10039459076945055,
+      "freeboard": {
+        "freeboard_m": 4.726014664571821,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 5,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.001007700048557111,
+      "freeboard": {
+        "freeboard_m": 6.11084949646245,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 5,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.09274310906330654,
+      "freeboard": {
+        "freeboard_m": 6.864634008682387,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 6,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.004144454736904,
+      "freeboard": {
+        "freeboard_m": 4.352061200338767,
+        "required_m": 3.9883961570295736,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 6,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.029918778329417032,
+      "freeboard": {
+        "freeboard_m": 6.752196138209381,
+        "required_m": 3.9883961570295736,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 7,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.04321094266619086,
+      "freeboard": {
+        "freeboard_m": 6.048063465888049,
+        "required_m": 3.987136492292511,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 7,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.05915265605053799,
+      "freeboard": {
+        "freeboard_m": 5.685714501620456,
+        "required_m": 4.0,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 8,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.043890715327291725,
+      "freeboard": {
+        "freeboard_m": 5.883794152456822,
+        "required_m": 3.8966424061385827,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 8,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": 0.026990792272627975,
+      "freeboard": {
+        "freeboard_m": 7.0226728616183,
+        "required_m": 3.9865187242627145,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 9,
+      "reward": "legacy",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.09464799097445502,
+      "freeboard": {
+        "freeboard_m": 5.89827661217376,
+        "required_m": 3.9929045409776642,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    },
+    {
+      "parent": "low_freeboard_full",
+      "seed": 9,
+      "reward": "tiered",
+      "tiers_passed": 5,
+      "all_tiers": true,
+      "ct_reduction": -0.09409305952141944,
+      "freeboard": {
+        "freeboard_m": 5.2866159264158625,
+        "required_m": 3.9929045409776642,
+        "passed": true,
+        "basis": "convention: max(0.3 m, 0.01 L); depth = max(1.25 T, T + 0.5 m)"
+      },
+      "failures": []
+    }
+  ]
+}
