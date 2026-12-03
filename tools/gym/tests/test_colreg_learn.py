@@ -51,3 +51,36 @@ def test_ppo_smoke_if_available():
     m = ppo_train(512, n_envs=1)
     r = simulate(generate("head_on", 3), SB3Policy(m), wrapper=ColregRTA())
     assert r["runtime_assurance"]["steps"] > 0
+
+
+def test_set_policy_is_permutation_invariant_and_sees_every_target():
+    from yard_sea_v0.colreg_learn import N_SET_PARAMS, SetPolicy, load_set
+
+    sc = generate("multi_ship", 3)
+    pol = load_set()
+    assert len(pol.params) == N_SET_PARAMS
+    a = pol.act_raw(sc.own, sc.targets, 0.0)
+    assert a == pytest.approx(pol.act_raw(sc.own, list(reversed(sc.targets)), 0.0), abs=1e-12)
+    # a third target changes the input even though the 2-target MLP features would truncate it
+    import dataclasses
+
+    extra = dataclasses.replace(sc.targets[0], x=sc.targets[0].x + 800.0, y=sc.targets[0].y - 600.0)
+    assert pol.act_raw(sc.own, sc.targets + [extra], 0.0) != pytest.approx(a, abs=1e-9)
+    z = SetPolicy(np.zeros(N_SET_PARAMS))
+    assert z(0.0, sc.own, sc.targets, 10.0) == pytest.approx(10.0)  # zero output -> deadband -> route
+
+
+def test_shipped_set_policy_wrapped_safely():
+    from yard_sea_v0.colreg_learn import load_set
+
+    pol = load_set()
+    for kind in ("head_on", "multi_ship"):
+        r = simulate(generate(kind, 7), pol, wrapper=ColregRTA())
+        assert not r["collision"]
+
+
+def test_cem_trains_set_kind_smoke():
+    from yard_sea_v0.colreg_learn import N_SET_PARAMS
+
+    res = cem_train([generate("head_on", 1000)], iters=1, pop=4, seed=0, kind="set")
+    assert res["kind"] == "set" and len(res["params"]) == N_SET_PARAMS

@@ -42,10 +42,13 @@ TRAIN_SEEDS = tuple(range(1000, 1004))
 TRAIN_VARIANTS = ("nominal", "gnss_degraded", "comms_loss")
 
 
-def features(own: Vessel, targets: Sequence[Vessel], route: float, th: Thresholds = Thresholds()) -> np.ndarray:
-    """Own-route-frame features of the two most dangerous perceived targets (zeros if absent)."""
+def own_features(own: Vessel, route: float) -> list[float]:
     a = math.radians(own.course_deg - route)
-    f = [math.sin(a), math.cos(a)]
+    return [math.sin(a), math.cos(a)]
+
+
+def target_rows(own: Vessel, targets: Sequence[Vessel], th: Thresholds = Thresholds()) -> list[tuple[float, list[float]]]:
+    """(danger, 9 body-frame features) per perceived target, unsorted."""
     c, s_ = math.cos(math.radians(own.course_deg)), math.sin(math.radians(own.course_deg))
     rows = []
     for tg in targets:
@@ -62,6 +65,13 @@ def features(own: Vessel, targets: Sequence[Vessel], route: float, th: Threshold
                               min(d, 4000) / 2000, float(np.clip(t, -300, 1500)) / 1500,
                               float(cl["risk_of_collision"] and cl["role"] == "give_way"),
                               float(cl["risk_of_collision"] and cl["role"] == "stand_on")]))
+    return rows
+
+
+def features(own: Vessel, targets: Sequence[Vessel], route: float, th: Thresholds = Thresholds()) -> np.ndarray:
+    """Own-route-frame features of the two most dangerous perceived targets (zeros if absent)."""
+    f = own_features(own, route)
+    rows = target_rows(own, targets, th)
     rows.sort(key=lambda r: r[0])
     for i in range(N_TGT):
         f += rows[i][1] if i < len(rows) else [0.0] * PER_T
@@ -74,6 +84,7 @@ class MLPPolicy:
     name: str = "learned_mlp"
     th: Thresholds = field(default_factory=Thresholds)
     log: list = field(default_factory=list)
+    deadband_deg: float = 0.0  # |alteration| below this steers the route (no dithering)
 
     def act(self, x: np.ndarray) -> float:
         p = np.asarray(self.params, dtype=float)
@@ -84,13 +95,70 @@ class MLPPolicy:
         return float(np.tanh(W2 @ np.tanh(W1 @ x + b1) + b2))
 
     def __call__(self, t: float, own: Vessel, targets: list[Vessel], route: float) -> float:
-        return (route + MAX_ALT_DEG * self.act(features(own, targets, route, self.th))) % 360.0
+        alt = MAX_ALT_DEG * self.act(features(own, targets, route, self.th))
+        return (route + (0.0 if abs(alt) < self.deadband_deg else alt)) % 360.0
 
 
-def episode_cost(r: dict[str, Any], th: Thresholds = Thresholds()) -> float:
+# ------------------------------------------------------------------ set-based (all targets) policy
+SET_ENC = 8
+SET_HEAD = 8
+SET_IN = 2 + 2 * SET_ENC + 1
+N_SET_PARAMS = PER_T * SET_ENC + SET_ENC + SET_IN * SET_HEAD + SET_HEAD + SET_HEAD + 1
+
+
+@dataclass
+class SetPolicy:
+    """Deep-sets policy over *all* perceived targets (permutation-invariant).
+
+    Each target's 9 features → shared tanh encoder (8) → mean- and max-pooled, plus
+    own-heading features and target count/5 → 8 tanh → alteration ±90°. A deadband
+    (default 10°) maps small outputs to "stand on / keep route" so the policy does not
+    dither, which the rule checks would read as a not-readily-apparent first alteration.
+    """
+
+    params: np.ndarray
+    name: str = "learned_set"
+    th: Thresholds = field(default_factory=Thresholds)
+    log: list = field(default_factory=list)
+    deadband_deg: float = 10.0
+
+    def act_raw(self, own: Vessel, targets: Sequence[Vessel], route: float) -> float:
+        p = np.asarray(self.params, dtype=float)
+        i = 0
+
+        def take(n: int) -> np.ndarray:
+            nonlocal i
+            out = p[i:i + n]
+            i += n
+            return out
+
+        We = take(PER_T * SET_ENC).reshape(SET_ENC, PER_T)
+        be = take(SET_ENC)
+        Wh = take(SET_IN * SET_HEAD).reshape(SET_HEAD, SET_IN)
+        bh = take(SET_HEAD)
+        wo = take(SET_HEAD)
+        bo = take(1)[0]
+        rows = target_rows(own, targets, self.th)
+        if rows:
+            E = np.tanh(np.asarray([r[1] for r in rows]) @ We.T + be)
+            pooled = np.concatenate([E.mean(0), E.max(0)])
+        else:
+            pooled = np.zeros(2 * SET_ENC)
+        x = np.concatenate([own_features(own, route), pooled, [len(rows) / 5.0]])
+        return float(np.tanh(wo @ np.tanh(Wh @ x + bh) + bo))
+
+    def __call__(self, t: float, own: Vessel, targets: list[Vessel], route: float) -> float:
+        alt = MAX_ALT_DEG * self.act_raw(own, targets, route)
+        return (route + (0.0 if abs(alt) < self.deadband_deg else alt)) % 360.0
+
+
+POLICY_KINDS = {"mlp2": (MLPPolicy, N_PARAMS), "set": (SetPolicy, N_SET_PARAMS)}
+
+
+def episode_cost(r: dict[str, Any], th: Thresholds = Thresholds(), *, rule_weight: float = 5.0) -> float:
     cost = 100.0 * r["collision"]
     cost += 20.0 * max(0.0, 0.8 * th.dcpa_min_m - r["min_range_m"]) / th.dcpa_min_m
-    cost += 5.0 * (not r["rule_consistent"])
+    cost += rule_weight * (not r["rule_consistent"])
     cost += 2.0 * min(r["max_cross_track_m"], 10000.0) / 5000.0
     cost += 1.0 * (not r["returned_to_route"])
     return float(cost)
@@ -100,16 +168,21 @@ def train_scenarios(seeds: Sequence[int] = TRAIN_SEEDS, variants: Sequence[str] 
     return [generate(k, s, v) for k in KINDS for v in variants for s in seeds]
 
 
-def _eval_params(args: tuple[np.ndarray, list]) -> float:
-    params, scs = args
-    return float(np.mean([episode_cost(simulate(sc, MLPPolicy(params))) for sc in scs]))
+def _eval_params(args: tuple) -> float:
+    params, scs = args[0], args[1]
+    kind, rule_weight = (args[2], args[3]) if len(args) > 2 else ("mlp2", 5.0)
+    cls = POLICY_KINDS[kind][0]
+    return float(np.mean([episode_cost(simulate(sc, cls(params)), rule_weight=rule_weight) for sc in scs]))
 
 
 def cem_train(scenarios: list | None = None, *, iters: int = 20, pop: int = 48, elite_frac: float = 0.15,
-              init_std: float = 0.5, seed: int = 0, n_jobs: int = 1, verbose: bool = False) -> dict[str, Any]:
+              init_std: float = 0.5, seed: int = 0, n_jobs: int = 1, verbose: bool = False,
+              kind: str = "mlp2", rule_weight: float = 5.0) -> dict[str, Any]:
     scs = scenarios if scenarios is not None else train_scenarios()
     rng = np.random.default_rng(seed)
-    mu, sd = np.zeros(N_PARAMS), np.full(N_PARAMS, init_std)
+    n_par = POLICY_KINDS[kind][1]
+    N_PARAMS_ = n_par
+    mu, sd = np.zeros(N_PARAMS_), np.full(N_PARAMS_, init_std)
     n_el = max(2, int(round(elite_frac * pop)))
     hist, best = [], (math.inf, mu.copy())
     pool = None
@@ -119,9 +192,9 @@ def cem_train(scenarios: list | None = None, *, iters: int = 20, pop: int = 48, 
         pool = mp.get_context("fork").Pool(n_jobs)
     try:
         for it in range(iters):
-            cand = mu + sd * rng.standard_normal((pop, N_PARAMS))
+            cand = mu + sd * rng.standard_normal((pop, N_PARAMS_))
             cand[0] = mu  # keep the current mean in the population
-            jobs = [(c, scs) for c in cand]
+            jobs = [(c, scs, kind, rule_weight) for c in cand]
             costs = np.array(pool.map(_eval_params, jobs) if pool else [_eval_params(j) for j in jobs])
             order = np.argsort(costs)
             el = cand[order[:n_el]]
@@ -135,7 +208,8 @@ def cem_train(scenarios: list | None = None, *, iters: int = 20, pop: int = 48, 
     finally:
         if pool:
             pool.close()
-    return {"label": LABEL, "method": "cem", "params": best[1].tolist(), "train_cost": best[0], "history": hist,
+    return {"label": LABEL, "method": "cem", "kind": kind, "rule_weight": rule_weight,
+            "params": best[1].tolist(), "train_cost": best[0], "history": hist,
             "n_train_scenarios": len(scs), "iters": iters, "pop": pop, "seed": seed}
 
 
@@ -239,7 +313,15 @@ def load_cem(path=None) -> MLPPolicy:
     import json
 
     rec = json.loads(__import__("pathlib").Path(path or SHIPPED_CEM).read_text())
-    return MLPPolicy(np.asarray(rec["params"], dtype=float))
+    cls = POLICY_KINDS[rec.get("kind", "mlp2")][0]
+    return cls(np.asarray(rec["params"], dtype=float))
+
+
+SHIPPED_SET = SHIPPED_CEM.with_name("colreg_set_v0.json")
+
+
+def load_set(path=None) -> "SetPolicy":
+    return load_cem(path or SHIPPED_SET)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -249,7 +331,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     from pathlib import Path
 
     ap = argparse.ArgumentParser(prog="yard_sea_v0.colreg_learn")
-    ap.add_argument("method", choices=("cem", "ppo", "eval-shipped"))
+    ap.add_argument("method", choices=("cem", "ppo", "eval-shipped", "eval-shipped-set"))
+    ap.add_argument("--kind", choices=tuple(POLICY_KINDS), default="mlp2")
+    ap.add_argument("--rule-weight", type=float, default=5.0)
     ap.add_argument("--iters", type=int, default=25)
     ap.add_argument("--pop", type=int, default=48)
     ap.add_argument("--steps", type=int, default=1_000_000)
@@ -257,10 +341,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args(argv)
     if a.method == "cem":
-        res = cem_train(iters=a.iters, pop=a.pop, n_jobs=a.jobs, verbose=True)
+        res = cem_train(iters=a.iters, pop=a.pop, n_jobs=a.jobs, verbose=True, kind=a.kind,
+                        rule_weight=a.rule_weight)
         if a.out:
             a.out.write_text(json.dumps(res, indent=1))
-        pol = lambda: MLPPolicy(np.asarray(res["params"]))  # noqa: E731
+        cls = POLICY_KINDS[a.kind][0]
+        pol = lambda: cls(np.asarray(res["params"]))  # noqa: E731
     elif a.method == "ppo":
         from stable_baselines3 import PPO
 
@@ -269,6 +355,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         if path is None:
             return 0
         pol = lambda: SB3Policy(PPO.load(path, device="cpu"))  # noqa: E731
+    elif a.method == "eval-shipped-set":
+        pol = load_set
     else:
         pol = load_cem
     print(json.dumps(evaluate(pol), indent=1))
