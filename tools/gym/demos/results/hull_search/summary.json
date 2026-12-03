@@ -1,0 +1,50 @@
+{
+ "summary": {
+  "default_reward": {
+   "n": 8,
+   "rt_reduction_l1_median": -3.1224925564907755,
+   "rt_reduction_l1_min": -3.65766670039866,
+   "rt_reduction_l1_max": -2.48770012139935,
+   "rt_reduction_michell_median": -2.7394495124390517,
+   "ct_coefficient_reduction_median": 0.0029488853294835247,
+   "displacement_change_median": 11.444814803360565,
+   "in_validated_envelope": 0,
+   "claims_accepted": 4
+  },
+  "fixed_mission": {
+   "n": 8,
+   "rt_reduction_l1_median": 0.12477639040807886,
+   "rt_reduction_l1_min": 0.11048077861252048,
+   "rt_reduction_l1_max": 0.1410103495789229,
+   "rt_reduction_michell_median": -0.11592198780332262,
+   "ct_coefficient_reduction_median": -0.13111559010197882,
+   "displacement_change_median": -0.028363720129396475,
+   "in_validated_envelope": 0,
+   "claims_accepted": 8
+  },
+  "fixed_mission+envelope_gate": {
+   "n": 8,
+   "rt_reduction_l1_median": 0.07884789190440951,
+   "rt_reduction_l1_min": 0.03967035138620629,
+   "rt_reduction_l1_max": 0.09594939718720455,
+   "rt_reduction_michell_median": 0.11894136479734319,
+   "ct_coefficient_reduction_median": -0.06313589008157056,
+   "displacement_change_median": -0.026543746777233312,
+   "in_validated_envelope": 8,
+   "claims_accepted": 8
+  },
+  "random (arm 3 rules)": {
+   "n": 8,
+   "rt_reduction_l1_median": -0.15271520127070423,
+   "rt_reduction_l1_min": -0.699706827596886,
+   "rt_reduction_l1_max": 0.24250589555168314,
+   "rt_reduction_michell_median": -0.1217487424846909,
+   "ct_coefficient_reduction_median": -0.013443531778613006,
+   "displacement_change_median": 0.3287331434438078,
+   "in_validated_envelope": 1,
+   "claims_accepted": 0
+  }
+ },
+ "best_gated_seed": 2,
+ "grade": 1.0
+}

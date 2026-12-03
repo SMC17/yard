@@ -40,6 +40,14 @@ def classify_pack(pack: Mapping[str, Any]) -> list[TypedFailure]:
         mf = pack.get(key)
         if isinstance(mf, Mapping) and mf.get("accepted") is False:
             out.append(TypedFailure("envelope", f"{key}_not_accepted", "", key))
+    ap = pack.get("envelope_gate")  # set only when the env gates on the envelope (advisory "applicability" is not a failure)
+    if isinstance(ap, Mapping) and ap.get("in_validated_envelope") is False:
+        out.append(TypedFailure("envelope", "outside_tank_validated_envelope", "; ".join(ap.get("violations") or [])[:200],
+                                "envelope_gate"))
+    fm = pack.get("fixed_mission")
+    if isinstance(fm, Mapping) and fm.get("accepted") is False:
+        out.append(TypedFailure("constraint", "displacement_outside_mission_band",
+                                f"{fm.get('displacement_change', float('nan')):+.3f} vs ±{fm.get('disp_tol', 0):.3f}", "fixed_mission"))
     fb = pack.get("freeboard")
     if isinstance(fb, Mapping) and fb.get("passed") is False:
         out.append(TypedFailure("capacity", "freeboard_below_floor",

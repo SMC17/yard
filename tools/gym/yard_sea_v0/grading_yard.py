@@ -24,14 +24,18 @@ HULL_KEYS = ("L", "B", "T", "Cb", "lcb_frac", "kg_frac", "Fn", "abt_m2", "hb_m",
 
 
 def make_task(parent: HullState, *, max_steps: int = 20, seed: int = 0, reward_mode: str = "single_fn",
-              tiered: bool = False) -> dict[str, Any]:
-    return {"domain": "yard_sea_v0", "parent": {k: float(getattr(parent, k)) for k in HULL_KEYS},
-            "max_steps": int(max_steps), "seed": int(seed), "reward_mode": reward_mode, "tiered": bool(tiered)}
+              tiered: bool = False, envelope_gate: bool = False) -> dict[str, Any]:
+    t = {"domain": "yard_sea_v0", "parent": {k: float(getattr(parent, k)) for k in HULL_KEYS},
+         "max_steps": int(max_steps), "seed": int(seed), "reward_mode": reward_mode, "tiered": bool(tiered)}
+    if envelope_gate:
+        t["envelope_gate"] = True  # only present when set, so earlier signed tasks hash the same
+    return t
 
 
 def _env(task: Mapping[str, Any]) -> DesignSearchEnv:
     return DesignSearchEnv(parent=HullState(**task["parent"]), max_steps=task["max_steps"], seed=task["seed"],
-                           reward_mode=task["reward_mode"], tiered=task["tiered"])
+                           reward_mode=task["reward_mode"], tiered=task["tiered"],
+                           envelope_gate=bool(task.get("envelope_gate", False)))
 
 
 def replay(task: Mapping[str, Any], actions: Sequence[Sequence[float]]) -> dict[str, Any]:
