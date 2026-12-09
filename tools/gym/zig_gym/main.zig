@@ -29,7 +29,7 @@ fn runFull(init: std.process.Init, args: anytype) !void {
     if (n >= 17 and v[14] > 0) hp.bulb = .{ .A_BT = v[14], .T_F = v[15], .h_B = v[16] };
     if (n >= 18 and v[17] > 0) hp.transom = .{ .A_T = v[17] };
     var out_buf: [4096]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &out_buf);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &out_buf);
     const stdout = &file_writer.interface;
     const r = gym.estimate_hm1984_full(.{ .hp = hp, .Fn = v[11], .nu = v[12], .rho = v[13] }) catch {
         try stdout.writeAll("{\"l1\":{\"error\":\"hm1984_failed\",\"fidelity\":\"hm1984_full_zig\"}}\n");
@@ -77,7 +77,7 @@ pub fn main(init: std.process.Init) !void {
     if (args.next()) |s| h.at_m2 = try std.fmt.parseFloat(f64, s);
 
     var out_buf: [4096]u8 = undefined;
-    var file_writer = std.Io.File.stdout().writer(init.io, &out_buf);
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &out_buf);
     const stdout = &file_writer.interface;
     try stdout.writeAll("{");
     try stdout.print("\"L\":{d:.10},\"B\":{d:.10},\"T\":{d:.10},\"Cb\":{d:.10},\"lcb_frac\":{d:.10},\"kg_frac\":{d:.10},\"Fn\":{d:.10}", .{

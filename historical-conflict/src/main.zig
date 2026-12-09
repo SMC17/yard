@@ -8,7 +8,7 @@ const max_scenario_bytes = 8 * 1024 * 1024;
 pub fn main(init: std.process.Init) !u8 {
     return run(init) catch |err| {
         var buffer: [1024]u8 = undefined;
-        var stderr = std.Io.File.stderr().writer(init.io, &buffer);
+        var stderr = std.Io.File.stderr().writerStreaming(init.io, &buffer);
         try stderr.interface.print("yard-historical-conflict: {s}\n", .{@errorName(err)});
         try stderr.interface.flush();
         return 1;
@@ -37,7 +37,7 @@ fn run(init: std.process.Init) !u8 {
     const violations = try lib.policy.validate(parsed.value, &violations_buffer);
     if (violations.len != 0) {
         var buffer: [2048]u8 = undefined;
-        var stderr = std.Io.File.stderr().writer(init.io, &buffer);
+        var stderr = std.Io.File.stderr().writerStreaming(init.io, &buffer);
         for (violations) |violation| try stderr.interface.print("policy: {s}: {s}\n", .{ @tagName(violation.code), violation.subject });
         try stderr.interface.flush();
         return 2;
@@ -51,7 +51,7 @@ fn run(init: std.process.Init) !u8 {
         std.fmt.bytesToHex(scenario_digest, .lower),
     );
     var stdout_buffer: [4096]u8 = undefined;
-    var stdout = std.Io.File.stdout().writer(init.io, &stdout_buffer);
+    var stdout = std.Io.File.stdout().writerStreaming(init.io, &stdout_buffer);
     try std.json.Stringify.value(.{ .summary = result.summary, .outcomes = result.outcomes }, .{ .whitespace = .indent_2 }, &stdout.interface);
     try stdout.interface.writeByte('\n');
     try stdout.interface.flush();

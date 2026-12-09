@@ -41,7 +41,7 @@ pub fn main(init: std.process.Init) !u8 {
     try publisher.flush();
 
     var stdout_buffer: [256]u8 = undefined;
-    var stdout_file_writer = std.Io.File.stdout().writer(init.io, &stdout_buffer);
+    var stdout_file_writer = std.Io.File.stdout().writerStreaming(init.io, &stdout_buffer);
     const stdout = &stdout_file_writer.interface;
     try stdout.print("published={d} subject={s} schema={s}\n", .{
         count,

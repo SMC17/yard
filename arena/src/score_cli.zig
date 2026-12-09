@@ -7,7 +7,7 @@ const arena = @import("yard_arena");
 pub fn main(init: std.process.Init) !u8 {
     return run(init) catch |err| {
         var stderr_buf: [1024]u8 = undefined;
-        var stderr_w = std.Io.File.stderr().writer(init.io, &stderr_buf);
+        var stderr_w = std.Io.File.stderr().writerStreaming(init.io, &stderr_buf);
         const stderr = &stderr_w.interface;
         try stderr.print("yard-arena: {s}\n", .{@errorName(err)});
         try stderr.flush();
@@ -57,7 +57,7 @@ fn run(init: std.process.Init) !u8 {
     defer arena.evaluator.deinitScorecard(allocator, &scorecard);
 
     var stdout_buf: [4096]u8 = undefined;
-    var stdout_w = std.Io.File.stdout().writer(init.io, &stdout_buf);
+    var stdout_w = std.Io.File.stdout().writerStreaming(init.io, &stdout_buf);
     const stdout = &stdout_w.interface;
     try std.json.Stringify.value(scorecard, .{ .whitespace = .indent_2 }, stdout);
     try stdout.writeByte('\n');

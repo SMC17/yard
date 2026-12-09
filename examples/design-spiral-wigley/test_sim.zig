@@ -26,7 +26,7 @@ pub fn main(init: std.process.Init) !u8 {
     
     // Print success summary to stdout
     var stdout_buf: [4096]u8 = undefined;
-    var stdout_w = std.Io.File.stdout().writer(init.io, &stdout_buf);
+    var stdout_w = std.Io.File.stdout().writerStreaming(init.io, &stdout_buf);
     const stdout = &stdout_w.interface;
     defer stdout.flush() catch {};
     

@@ -17,7 +17,7 @@ fn quadraticTable(comptime n: usize, c: f64, v_max: f64) [n]polar.ResistancePoin
 
 pub fn main(init: std.process.Init) !u8 {
     var stdout_buf: [8192]u8 = undefined;
-    var stdout_w = std.Io.File.stdout().writer(init.io, &stdout_buf);
+    var stdout_w = std.Io.File.stdout().writerStreaming(init.io, &stdout_buf);
     const w = &stdout_w.interface;
 
     const sloop: polar.RigKind = .{ .fore_and_aft = rig_mod.testSloop() };
