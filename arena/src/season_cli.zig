@@ -14,7 +14,7 @@ const WireEnvelope = struct {
 pub fn main(init: std.process.Init) !u8 {
     return run(init) catch |err| {
         var buffer: [1024]u8 = undefined;
-        var writer = std.Io.File.stderr().writer(init.io, &buffer);
+        var writer = std.Io.File.stderr().writerStreaming(init.io, &buffer);
         try writer.interface.print("yard-arena-season: {s}\n", .{@errorName(err)});
         try writer.interface.flush();
         return 1;
@@ -88,7 +88,7 @@ fn run(init: std.process.Init) !u8 {
 
 fn writeStatus(init: std.process.Init, commitment: []const u8, key_id: ?[]const u8, valid: bool) !u8 {
     var buffer: [1024]u8 = undefined;
-    var writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     if (key_id) |key| {
         try writer.interface.print(
             "{{\"valid\":{},\"algorithm\":\"{s}\",\"key_id\":\"{s}\",\"payload_sha256\":\"{s}\"}}\n",

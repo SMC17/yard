@@ -35,7 +35,7 @@ pub fn main(init: std.process.Init) !u8 {
     });
 
     var stdout_buf: [8192]u8 = undefined;
-    var stdout_w = std.Io.File.stdout().writer(init.io, &stdout_buf);
+    var stdout_w = std.Io.File.stdout().writerStreaming(init.io, &stdout_buf);
     const w = &stdout_w.interface;
     defer w.flush() catch {};
 

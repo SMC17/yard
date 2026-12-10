@@ -22,7 +22,7 @@ pub fn main(init: std.process.Init) !u8 {
     const value = rng.drawU64(seed, stream_id, draw_index);
 
     var stdout_buffer: [512]u8 = undefined;
-    var stdout_writer = std.Io.File.stdout().writer(init.io, &stdout_buffer);
+    var stdout_writer = std.Io.File.stdout().writerStreaming(init.io, &stdout_buffer);
     const stdout = &stdout_writer.interface;
     try stdout.print(
         "{{\"algorithm\":\"{s}\",\"seed\":\"{d}\",\"stream_id\":{d},\"draw_index\":\"{d}\",\"u64_hex\":\"{x:0>16}\",\"unit_f64\":{d:.17}}}\n",

@@ -6,7 +6,7 @@ const arena = @import("yard_arena");
 pub fn main(init: std.process.Init) !u8 {
     return run(init) catch |err| {
         var buffer: [1024]u8 = undefined;
-        var writer = std.Io.File.stderr().writer(init.io, &buffer);
+        var writer = std.Io.File.stderr().writerStreaming(init.io, &buffer);
         try writer.interface.print("yard-arena-replay: {s}\n", .{@errorName(err)});
         try writer.interface.flush();
         return 1;
@@ -42,7 +42,7 @@ fn run(init: std.process.Init) !u8 {
     if (expected_head) |expected| if (!std.mem.eql(u8, expected, head)) return error.HeadMismatch;
 
     var buffer: [1024]u8 = undefined;
-    var writer = std.Io.File.stdout().writer(init.io, &buffer);
+    var writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
     try writer.interface.print(
         "{{\"valid\":true,\"algorithm\":\"{s}\",\"events\":{d},\"head_sha256\":\"{s}\"}}\n",
         .{ arena.replay.algorithm_id, events.items.len, head },

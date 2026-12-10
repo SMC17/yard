@@ -6,7 +6,7 @@ const lib = @import("yard_sailmission");
 pub fn main(init: std.process.Init) !u8 {
     return run(init) catch |err| {
         var buffer: [1024]u8 = undefined;
-        var stderr_writer = std.Io.File.stderr().writer(init.io, &buffer);
+        var stderr_writer = std.Io.File.stderr().writerStreaming(init.io, &buffer);
         try stderr_writer.interface.print("yard-mercury: {s}\n", .{@errorName(err)});
         try stderr_writer.interface.flush();
         return 1;
@@ -90,7 +90,7 @@ fn runLegacy(init: std.process.Init, allocator: std.mem.Allocator, args: []const
         try writer.interface.flush();
     } else {
         var buffer: [4096]u8 = undefined;
-        var writer = std.Io.File.stdout().writer(init.io, &buffer);
+        var writer = std.Io.File.stdout().writerStreaming(init.io, &buffer);
         try std.json.Stringify.value(evaluated.simulation, .{ .whitespace = .indent_2 }, &writer.interface);
         try writer.interface.writeByte('\n');
         try writer.interface.flush();

@@ -23,12 +23,12 @@ pub fn main(init: std.process.Init) !u8 {
     while (it.next()) |a| try args_buf.append(allocator, a);
 
     var stdout_buf: [4096]u8 = undefined;
-    var stdout_w = std.Io.File.stdout().writer(init.io, &stdout_buf);
+    var stdout_w = std.Io.File.stdout().writerStreaming(init.io, &stdout_buf);
     const stdout = &stdout_w.interface;
     defer stdout.flush() catch {};
 
     var stderr_buf: [4096]u8 = undefined;
-    var stderr_w = std.Io.File.stderr().writer(init.io, &stderr_buf);
+    var stderr_w = std.Io.File.stderr().writerStreaming(init.io, &stderr_buf);
     const stderr = &stderr_w.interface;
     defer stderr.flush() catch {};
 

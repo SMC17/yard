@@ -31,7 +31,7 @@ pub fn main(init: std.process.Init) !u8 {
     std.crypto.hash.sha2.Sha256.hash(result.ppm, &digest, .{});
     const digest_hex = std.fmt.bytesToHex(digest, .lower);
     var stdout_buffer: [1024]u8 = undefined;
-    var stdout_writer = std.Io.File.stdout().writer(init.io, &stdout_buffer);
+    var stdout_writer = std.Io.File.stdout().writerStreaming(init.io, &stdout_buffer);
     try stdout_writer.interface.print(
         "frame={s} sha256={s} vessels={d} time_s={d:.1} changed_pixels={d} rms_error_m={d:.3} min_separation_m={d:.3}\n",
         .{ output_path, &digest_hex, vessel_count, result.simulation_time_s, result.changed_pixels, result.rms_error_m, result.minimum_separation_m },
