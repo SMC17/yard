@@ -12,3 +12,4 @@ matplotlib>=3.7
 # Optional L2 panel/BEM teacher (CLI --l2-panel):
 # capytaine>=2.2
 # meshio>=5.0
+scipy>=1.11
